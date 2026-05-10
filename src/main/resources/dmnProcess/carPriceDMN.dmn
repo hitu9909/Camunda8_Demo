@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns="https://www.omg.org/spec/DMN/20191111/MODEL/" xmlns:dmndi="https://www.omg.org/spec/DMN/20191111/DMNDI/" xmlns:dc="http://www.omg.org/spec/DMN/20180521/DC/" xmlns:modeler="http://camunda.org/schema/modeler/1.0" id="carDMNDef" name="DRD" namespace="http://camunda.org/schema/1.0/dmn" exporter="Camunda Modeler" exporterVersion="5.45.0" modeler:executionPlatform="Camunda Cloud" modeler:executionPlatformVersion="8.8.0">
+  <decision id="Decision_0dhbhgv" name="Decision 1">
+    <decisionTable id="DecisionTable_1syev79">
+      <input id="Input_1" label="Car Model">
+        <inputExpression id="InputExpression_1" typeRef="string">
+          <text>car</text>
+        </inputExpression>
+      </input>
+      <input id="InputClause_0fqlsdc" label="Year of Manufacture">
+        <inputExpression id="LiteralExpression_0i7mirv" typeRef="number">
+          <text>makeYear</text>
+        </inputExpression>
+      </input>
+      <input id="InputClause_1881opc" label="KM running">
+        <inputExpression id="LiteralExpression_18vfa7a" typeRef="number">
+          <text>running</text>
+        </inputExpression>
+      </input>
+      <output id="Output_1" name="carPrice" typeRef="number" />
+      <rule id="DecisionRule_0pds0a3">
+        <inputEntry id="UnaryTests_0tnxl3z">
+          <text>"TATA Nexon"</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_1tjb03c">
+          <text>&gt;=2020</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_01tjclq">
+          <text>[50000..60000]</text>
+        </inputEntry>
+        <outputEntry id="LiteralExpression_1hvt2ul">
+          <text>600000</text>
+        </outputEntry>
+      </rule>
+      <rule id="DecisionRule_1u0dkgn">
+        <inputEntry id="UnaryTests_1np64u7">
+          <text>"TATA Tigor"</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_0i1eim0">
+          <text>&gt;=2022</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_0bjk67g">
+          <text>[50000..60000]</text>
+        </inputEntry>
+        <outputEntry id="LiteralExpression_0x3kva2">
+          <text>500000</text>
+        </outputEntry>
+      </rule>
+      <rule id="DecisionRule_02ugwfq">
+        <inputEntry id="UnaryTests_0zoi1py">
+          <text>"SKODA Superb"</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_0s65fom">
+          <text>&gt;=2023</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_10b5k4z">
+          <text>[30000..40000]</text>
+        </inputEntry>
+        <outputEntry id="LiteralExpression_0wue5yq">
+          <text>900000</text>
+        </outputEntry>
+      </rule>
+      <rule id="DecisionRule_08rypt8">
+        <inputEntry id="UnaryTests_1hkohzv">
+          <text>"SKODA Kushaq"</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_0bt03mb">
+          <text>&gt;=2024</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_0rbox2e">
+          <text>[50000..60000]</text>
+        </inputEntry>
+        <outputEntry id="LiteralExpression_16ou2sv">
+          <text>990000</text>
+        </outputEntry>
+      </rule>
+    </decisionTable>
+  </decision>
+  <dmndi:DMNDI>
+    <dmndi:DMNDiagram>
+      <dmndi:DMNShape id="Decision_0dhbhgv_di" dmnElementRef="Decision_0dhbhgv">
+        <dc:Bounds height="80" width="180" x="160" y="100" />
+      </dmndi:DMNShape>
+    </dmndi:DMNDiagram>
+  </dmndi:DMNDI>
+</definitions>

@@ -1,0 +1,48 @@
+{
+  "info": {
+    "name": "Camunda889 Demo",
+    "_postman_id": "c6c532c7-6b4a-4fd9-9b2e-6c7db60f12d0",
+    "description": "Postman collection for Camunda889 demo APIs.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Customer - Create",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"customerNo\": \"CUST-1001\",\n  \"firstName\": \"Chetan\",\n  \"lastName\": \"Patil\",\n  \"email\": \"chetan@example.com\",\n  \"phone\": \"9876543210\",\n  \"address\": \"Mumbai, Maharashtra\",\n  \"status\": \"ACTIVE\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/customers",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "customers"
+          ]
+        }
+      },
+      "response": []
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8085"
+    }
+  ]
+}
+

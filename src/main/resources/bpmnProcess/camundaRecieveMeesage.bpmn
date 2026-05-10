@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:zeebe="http://camunda.org/schema/zeebe/1.0" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:modeler="http://camunda.org/schema/modeler/1.0" id="Definitions_1pq1nas" targetNamespace="http://bpmn.io/schema/bpmn" exporter="Camunda Modeler" exporterVersion="5.41.0" modeler:executionPlatform="Camunda Cloud" modeler:executionPlatformVersion="8.8.0">
+  <bpmn:process id="camundaRecieveMeesageProc" name="Camunda proc" isExecutable="true">
+    <bpmn:startEvent id="StartEvent_1">
+      <bpmn:outgoing>Flow_018ri54</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:sequenceFlow id="Flow_018ri54" sourceRef="StartEvent_1" targetRef="Activity_01z4u57" />
+    <bpmn:userTask id="Activity_01z4u57" name="user Task 01">
+      <bpmn:extensionElements>
+        <zeebe:userTask />
+      </bpmn:extensionElements>
+      <bpmn:incoming>Flow_018ri54</bpmn:incoming>
+      <bpmn:outgoing>Flow_0d2kk7k</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:sequenceFlow id="Flow_0d2kk7k" sourceRef="Activity_01z4u57" targetRef="Activity_0qqiym1" />
+    <bpmn:serviceTask id="Activity_0qqiym1" name="Service Task 01">
+      <bpmn:extensionElements>
+        <zeebe:taskDefinition type="orderBookingWorker" />
+      </bpmn:extensionElements>
+      <bpmn:incoming>Flow_0d2kk7k</bpmn:incoming>
+      <bpmn:outgoing>Flow_1pcagxo</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:sequenceFlow id="Flow_1pcagxo" sourceRef="Activity_0qqiym1" targetRef="Activity_0xahoho" />
+    <bpmn:receiveTask id="Activity_0xahoho" name="Recieve Message task" messageRef="Message_3hrl24j">
+      <bpmn:incoming>Flow_1pcagxo</bpmn:incoming>
+      <bpmn:outgoing>Flow_1j7r2xq</bpmn:outgoing>
+    </bpmn:receiveTask>
+    <bpmn:sequenceFlow id="Flow_1j7r2xq" sourceRef="Activity_0xahoho" targetRef="Activity_0mwlb17" />
+    <bpmn:userTask id="Activity_0mwlb17" name="User Task 02">
+      <bpmn:extensionElements>
+        <zeebe:userTask />
+      </bpmn:extensionElements>
+      <bpmn:incoming>Flow_1j7r2xq</bpmn:incoming>
+      <bpmn:outgoing>Flow_0w59gj4</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:endEvent id="Event_1u69pr3">
+      <bpmn:incoming>Flow_0w59gj4</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="Flow_0w59gj4" sourceRef="Activity_0mwlb17" targetRef="Event_1u69pr3" />
+  </bpmn:process>
+  <bpmn:message id="Message_3hrl24j" name="recieveCancelRequest">
+    <bpmn:extensionElements>
+      <zeebe:subscription correlationKey="=correlationKey" />
+    </bpmn:extensionElements>
+  </bpmn:message>
+  <bpmndi:BPMNDiagram id="BPMNDiagram_1">
+    <bpmndi:BPMNPlane id="BPMNPlane_1" bpmnElement="camundaRecieveMeesageProc">
+      <bpmndi:BPMNShape id="StartEvent_1_di" bpmnElement="StartEvent_1">
+        <dc:Bounds x="182" y="102" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_1nibfz5_di" bpmnElement="Activity_01z4u57">
+        <dc:Bounds x="270" y="80" width="100" height="80" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_0w4thxv_di" bpmnElement="Activity_0qqiym1">
+        <dc:Bounds x="430" y="80" width="100" height="80" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_04fiwe8_di" bpmnElement="Activity_0xahoho">
+        <dc:Bounds x="590" y="80" width="100" height="80" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_1p4fr62_di" bpmnElement="Activity_0mwlb17">
+        <dc:Bounds x="750" y="80" width="100" height="80" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Event_1u69pr3_di" bpmnElement="Event_1u69pr3">
+        <dc:Bounds x="912" y="102" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Flow_018ri54_di" bpmnElement="Flow_018ri54">
+        <di:waypoint x="218" y="120" />
+        <di:waypoint x="270" y="120" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_0d2kk7k_di" bpmnElement="Flow_0d2kk7k">
+        <di:waypoint x="370" y="120" />
+        <di:waypoint x="430" y="120" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_1pcagxo_di" bpmnElement="Flow_1pcagxo">
+        <di:waypoint x="530" y="120" />
+        <di:waypoint x="590" y="120" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_1j7r2xq_di" bpmnElement="Flow_1j7r2xq">
+        <di:waypoint x="690" y="120" />
+        <di:waypoint x="750" y="120" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_0w59gj4_di" bpmnElement="Flow_0w59gj4">
+        <di:waypoint x="850" y="120" />
+        <di:waypoint x="912" y="120" />
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>
